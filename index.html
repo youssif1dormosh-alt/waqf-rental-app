@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14543d"><meta name="description" content="نظام إدارة طلبات استئجار أراضي الوقف">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>نظام إدارة طلبات استئجار أراضي الوقف</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="mark">و</span><div><strong>نظام إدارة طلبات استئجار أراضي الوقف</strong><small>الهيئة العامة للأوقاف – فرع مديرية الظهار</small></div></div><button id="installBtn" class="light hidden">تثبيت التطبيق</button></header>
+<nav class="tabs"><button class="tab active" data-view="entry">إدخال طلب جديد</button><button class="tab" data-view="archive">أرشيف العمليات</button></nav>
+<main>
+<section id="entryView" class="view">
+<div class="intro"><div><h1>بيانات طلب الاستئجار</h1><p>أدخل البيانات مرة واحدة، وستظهر في مواضعها بالنماذج السبعة عند التصدير.</p></div><span class="pill">نموذج موحد</span></div>
+<form id="requestForm">
+<div class="section"><h2>بيانات الطلب</h2><div class="grid">
+<label>رقم الطلب<input name="requestNo" placeholder="يُنشأ تلقائياً عند الحفظ"></label>
+<label>التاريخ الميلادي<input name="gregDate" type="date"></label>
+<label>رقم القيد<input name="registerNo"></label>
+<label>نوع المعاملة<select name="transaction"><option value="جديد">جديد</option><option value="تجديد">تجديد</option><option value="تنازل">تنازل</option></select></label>
+<label>نوع الانتفاع<select name="benefit"><option>بناء</option><option>زراعي</option><option>تجاري</option><option>معمورات</option></select></label>
+</div></div>
+<div class="section"><h2>بيانات الأرض المراد استئجارها</h2><div class="grid">
+<label>المحافظة<input name="governorate" value="إب"></label><label>المديرية<input name="district" value="الظهار"></label>
+<label>العزلة<select name="uzlah"><option>الظهار</option><option>ثواب أسفل</option><option>انامر</option><option>الحوج القبلي</option></select></label>
+<label>الحي / القرية<input name="village"></label><label>المنطقة<input name="area"></label><label>اسم الموضع<input name="site"></label>
+<label>اسم الشارع<input name="street"></label><label>عنوان الأرض<input name="landAddress"></label>
+<label>المساحة رقماً<input name="areaNum" inputmode="decimal"></label><label>المساحة حرفاً<input name="areaWords"></label>
+<label>اسم القطعة<input name="plotName"></label><label>نوع الوقف<input name="waqfType" placeholder="مساجد / وقف وصايا"></label><label>الموقوف له<input name="beneficiary"></label>
+<label>الحد الشمالي<input name="north"></label><label>الحد الجنوبي<input name="south"></label><label>الحد الشرقي<input name="east"></label><label>الحد الغربي<input name="west"></label>
+</div></div>
+<div class="section"><h2>بيانات طالب الاستئجار</h2><div class="grid">
+<label class="wide">الاسم الرباعي<input name="fullName"></label><label>اللقب<input name="surname"></label>
+<label>نوع الهوية<select name="idType"><option>بطاقة شخصية</option><option>جواز سفر</option><option>استبيان</option><option>بطاقة قديمة</option></select></label>
+<label>رقم الهوية / الرقم الوطني<input name="idNumber"></label><label>تاريخ إصدارها<input name="idIssueDate" type="date"></label><label>مكان إصدارها<input name="idIssuePlace"></label>
+<label>المهنة<input name="job"></label><label>رقم التلفون<input name="phone" inputmode="tel"></label><label>عنوان طالب الاستئجار الحالي<input name="currentAddress"></label>
+<label>رقم آخر سند<input name="lastReceiptNo"></label><label>تاريخ آخر سند<input name="lastReceiptDate" type="date"></label><label>عدد الوثائق<input name="documentsCount" inputmode="numeric"></label>
+<label class="wide">ملاحظات / وجود نزاع<input name="notes"></label>
+</div></div>
+<div class="section"><h2>بيانات المعاينة والحدود</h2><div class="grid">
+<label class="wide">حالة الأرض<input name="landStatus"></label><label class="wide">نوع الانتفاع الفعلي<input name="actualBenefit"></label>
+<label class="wide">سبب التغيير في الحدود<textarea name="boundaryReason" rows="2"></textarea></label>
+<label class="wide">ملاحظات إضافية<textarea name="extraNotes" rows="2"></textarea></label>
+</div></div>
+<div class="section"><h2>المجاورون (اختياري)</h2><div id="neighbors" class="neighbors"></div><button type="button" id="addNeighbor" class="outline">+ إضافة مجاور</button></div>
+<div class="actions"><button type="submit" class="primary" id="saveBtn">حفظ العملية</button><button type="button" id="exportBtn" class="secondary">تصدير النماذج السبعة PDF</button><button type="button" id="newBtn" class="outline">تفريغ الحقول</button></div>
+<p class="hint">تُحفظ العمليات محلياً على هذا الجهاز. احتفظ بنسخة PDF من الطلبات المهمة.</p>
+</form>
+</section>
+<section id="archiveView" class="view hidden"><div class="intro"><div><h1>أرشيف العمليات السابقة</h1><p>ابحث برقم الطلب أو الاسم أو رقم الهوية أو الموضع.</p></div><span id="archiveCount" class="pill">0 عملية</span></div><div class="searchbar"><input id="searchInput" type="search" placeholder="اكتب كلمة البحث…"><button id="clearSearch" class="outline">مسح</button></div><div id="archiveList" class="archive-list"></div></section>
+</main>
+<footer>نسخة أولية تعمل على الجهاز – نظام إدارة طلبات استئجار أراضي الوقف</footer>
+<script src="app.js"></script>
+</body></html>
